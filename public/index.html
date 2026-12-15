@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game-sudoku | @jmjlabs Unique-Solution Generator &amp; Bitmask MRV Solver</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>game-sudoku</h1>
+      </div>
+      <div class="controls">
+        <label class="control-group">
+          <span>Difficulty</span>
+          <select id="difficulty-select" aria-label="Puzzle Difficulty">
+            <option value="easy">Easy (40 Clues)</option>
+            <option value="medium" selected>Medium (32 Clues)</option>
+            <option value="hard">Hard (26 Clues)</option>
+          </select>
+        </label>
+        <button id="notes-btn" type="button" class="btn">Notes: Off</button>
+        <button id="undo-btn" type="button" class="btn">Undo</button>
+        <button id="redo-btn" type="button" class="btn">Redo</button>
+        <button id="hint-btn" type="button" class="btn">Smart Hint</button>
+        <button id="solve-btn" type="button" class="btn">Solve</button>
+        <button id="new-btn" type="button" class="btn btn-primary">New Puzzle</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="stage-wrap">
+        <canvas id="sudoku-canvas" width="540" height="540" aria-label="Sudoku 9x9 Grid"></canvas>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel-row">
+          <div class="panel">
+            <div class="panel-label">STATUS</div>
+            <div class="panel-value" id="status-val">PLAYING</div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">ELAPSED</div>
+            <div class="panel-value" id="timer-val">00:00</div>
+          </div>
+        </div>
+
+        <div class="panel-row">
+          <div class="panel">
+            <div class="panel-label">FILLED</div>
+            <div class="panel-value" id="filled-val">32 / 81</div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">CONFLICTS</div>
+            <div class="panel-value" id="conflicts-val">0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">DIGIT PAD</div>
+          <div class="numpad" id="numpad">
+            <button type="button" data-digit="1" class="btn pad-btn">1</button>
+            <button type="button" data-digit="2" class="btn pad-btn">2</button>
+            <button type="button" data-digit="3" class="btn pad-btn">3</button>
+            <button type="button" data-digit="4" class="btn pad-btn">4</button>
+            <button type="button" data-digit="5" class="btn pad-btn">5</button>
+            <button type="button" data-digit="6" class="btn pad-btn">6</button>
+            <button type="button" data-digit="7" class="btn pad-btn">7</button>
+            <button type="button" data-digit="8" class="btn pad-btn">8</button>
+            <button type="button" data-digit="9" class="btn pad-btn">9</button>
+            <button type="button" data-digit="0" class="btn pad-btn pad-clear">Erase</button>
+          </div>
+        </div>
+
+        <div class="panel keyguide">
+          <div class="panel-label">KEYBOARD SHORTCUTS</div>
+          <ul>
+            <li><strong>Arrows / WASD</strong> Navigate 9x9 Grid</li>
+            <li><strong>1–9</strong> Enter Digit (or Toggle Pencil Note)</li>
+            <li><strong>Backspace / 0</strong> Clear Cell</li>
+            <li><strong>N</strong> Toggle Candidate Notes Mode</li>
+            <li><strong>Ctrl+Z / Ctrl+Y</strong> Undo / Redo</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
